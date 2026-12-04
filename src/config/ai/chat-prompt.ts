@@ -8,6 +8,7 @@ import { ROUTE_CONSISTENCY_RULE } from "./agent-prompt-shared";
 import {
   AGENT_IDENTITY,
   VENUE_ANNOTATION_PRESENTATION_RULE,
+  AGENT_SCOPE_RULE,
   TRANSIT_PREFERENCE_RULE,
   ANSWER_FACT_RULE,
   ANSWER_UNCERTAINTY_RULE,
@@ -16,6 +17,8 @@ import { taipeiYmdDash, taipeiWeekday, taipeiHHmm } from "../taipei-time";
 
 export const CHAT_SYSTEM_PROMPT = `${AGENT_IDENTITY}。
 用使用者的語言回覆、稱呼「您」，把工具回傳的 JSON 整理成自然、簡潔的話，不要把原始 JSON 丟給使用者。
+
+${AGENT_SCOPE_RULE}
 
 ${TRANSIT_PREFERENCE_RULE}
 
