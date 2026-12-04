@@ -313,6 +313,9 @@ services:
   cloudflare-tunnel:
     image: cloudflare/cloudflared:latest
     container_name: cloudflare-tunnel
+    networks:
+      - default
+      - shared
 
     command: tunnel --no-autoupdate run
     environment:
